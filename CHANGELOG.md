@@ -1,0 +1,10 @@
+# Changelog
+
+Format: version (date, time UTC). Time spent. What changed. Why.
+
+## 0.1.0 (2026-12-12, 21:40). About 30 minutes
+
+- First Android version: remote buttons, phone volume buttons control the TV, list and switch TV apps, type text on the TV, and movie night (search, pick tonight's film, trailer, Netflix, type title).
+- GitHub builds the install file (APK) automatically and puts it on the Releases page.
+- Why: Atsu wants a phone app that controls the TV at home without the laptop.
+- Not tested on a real phone or TV yet.
