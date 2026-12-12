@@ -1,10 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!-- All-gold icon: gold background, darker gold TV and play sign. -->
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
     android:width="108dp" android:height="108dp"
     android:viewportWidth="96" android:viewportHeight="96">
-    <path android:fillColor="#16181D" android:pathData="M0,0h96v96h-96z" />
-    <path android:fillColor="#1F3B5C" android:strokeColor="#E0A040" android:strokeWidth="4"
+    <path android:fillColor="#D4AF37" android:pathData="M0,0h96v96h-96z" />
+    <path android:fillColor="#F3D77A" android:pathData="M0,0h96v40h-96z" android:fillAlpha="0.35" />
+    <path android:fillColor="#00000000" android:strokeColor="#7A5C12" android:strokeWidth="4"
         android:pathData="M20,22h56a6,6 0 0 1 6,6v32a6,6 0 0 1 -6,6h-56a6,6 0 0 1 -6,-6v-32a6,6 0 0 1 6,-6z" />
-    <path android:fillColor="#E0A040" android:pathData="M40,34L58,44L40,54Z" />
-    <path android:fillColor="#E0A040" android:pathData="M36,72h24v5h-24z" />
+    <path android:fillColor="#7A5C12" android:pathData="M40,34L58,44L40,54Z" />
+    <path android:fillColor="#7A5C12" android:pathData="M36,72h24v5h-24z" />
 </vector>

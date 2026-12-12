@@ -2,6 +2,11 @@
 
 Format: version (date, time UTC). Time spent. What changed. Why.
 
+## 0.1.1 (2026-12-12, 21:30). About 5 minutes
+
+- App icon is now all gold.
+- Why: Atsu asked for a gold-only icon.
+
 ## 0.1.0 (2026-12-12, 21:40). About 30 minutes
 
 - First Android version: remote buttons, phone volume buttons control the TV, list and switch TV apps, type text on the TV, and movie night (search, pick tonight's film, trailer, Netflix, type title).

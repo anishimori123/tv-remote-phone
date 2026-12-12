@@ -1,4 +1,4 @@
-# TV Remote for Android (version 0.1.0)
+# TV Remote for Android (version 0.1.1)
 
 Your phone becomes a remote for your LG TV (webOS) over home Wi‑Fi. No laptop needed. Free.
 
