@@ -157,6 +157,12 @@ class TvClient(private val context: Context) {
         return msg.optJSONObject("payload") ?: JSONObject()
     }
 
+    /** Pointer (mouse) on the TV: move, click, scroll. Sent straight away, no waiting. */
+    fun pointer(message: String): Boolean {
+        val ws = input ?: return false
+        return ws.send(message)
+    }
+
     fun button(name: String) {
         val ws = input ?: throw IllegalStateException("Not connected")
         ws.send("type:button\nname:$name\n\n")

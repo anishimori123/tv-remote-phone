@@ -117,6 +117,21 @@ class MainActivity : ComponentActivity() {
         @JavascriptInterface
         fun send(callId: String, cmd: String, arg: String) = sendToTv(callId, cmd, arg)
 
+        /** Touchpad: kind is move, click or scroll. Very fast, so no answer is sent back. */
+        @JavascriptInterface
+        fun pointer(kind: String, dx: Int, dy: Int) {
+            val msg = when (kind) {
+                "move" -> "type:move\ndx:$dx\ndy:$dy\ndown:0\n\n"
+                "scroll" -> "type:scroll\ndx:$dx\ndy:$dy\n\n"
+                "click" -> "type:click\n\n"
+                else -> return
+            }
+            if (!tv.pointer(msg)) {
+                // Not connected yet: connect in the background, the next touch will work
+                lifecycleScope.launch(Dispatchers.IO) { try { tv.connect() } catch (_: Exception) {} }
+            }
+        }
+
         @JavascriptInterface
         fun getIp(): String = tv.ip
 

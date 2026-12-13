@@ -2,6 +2,12 @@
 
 Format: version (date, time UTC). Time spent. What changed. Why.
 
+## 0.3.0 (2026-12-13, 00:45). About 15 minutes
+
+- New **🖱️ Pointer** tab: a touchpad for the TV pointer. Drag to move, tap to click, two fingers to scroll, speed slider.
+- Why: Atsu wants to move the pointer on the TV, for example to choose a Netflix profile.
+- Tested here with pretend finger drags. Not tested on the real TV yet.
+
 ## 0.2.0 (2026-12-13, 00:40). About 10 minutes
 
 - New **🔍 Find my TV automatically** button: no need to look up the TV address in the TV menus.

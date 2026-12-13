@@ -28,7 +28,8 @@ One action per step. Part A is only done once.
 | Tab | What you can do |
 |---|---|
 | 🎮 Remote | Arrows, OK, Back, Home, play, pause, mute, Off. Type text and tap **Send** to fill a TV search box |
-| 📺 TV apps | Netflix, YouTube, your movies page, and every app on your TV. The one on now has a gold border. Tap to switch |
+| 🖱️ Pointer | A touchpad for the TV pointer: drag to move, tap to click, two fingers up/down to scroll. Use the Speed slider if it's too slow or fast |
+| 📺 Apps | Netflix, YouTube, your movies page, and every app on your TV. The one on now has a gold border. Tap to switch |
 | 🎬 Movies | Search your list, 🎲 Pick tonight's film, Trailer on TV, Netflix on TV, Type title on TV |
 
 - 🔊 The phone's **volume buttons** change the **TV** volume while TV Remote is open.
