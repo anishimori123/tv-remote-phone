@@ -83,6 +83,44 @@ class MainActivity : ComponentActivity() {
         tv.request("system.launcher/launch", payload)
     }
 
+    /** Finds a TV app by part of its name, for example "Disney" finds Disney+. */
+    private suspend fun findTvApp(name: String): String? {
+        val apps = tv.request("com.webos.applicationManager/listLaunchPoints").optJSONArray("launchPoints") ?: return null
+        val wanted = name.lowercase().replace("+", "").replace(" plus", "").trim()
+        for (i in 0 until apps.length()) {
+            val a = apps.getJSONObject(i)
+            val title = a.optString("title").lowercase().replace("+", "").replace(" plus", "").trim()
+            if (title.length < 3) continue
+            if (title.contains(wanted) || wanted.contains(title)) return a.optString("id")
+        }
+        return null
+    }
+
+    /**
+     * "Watch on TV": asks JustWatch where the film is, then opens it in the first
+     * service (Netflix, Disney+, ...) that has it included and is on your TV.
+     */
+    private suspend fun watchFilm(title: String, year: String): String {
+        val offers = try { Where.lookup(title, year) } catch (e: Exception) { null }
+            ?: return "Couldn't check where $title is (internet?). Open the app and use 'Type title on TV'."
+        if (offers.isEmpty()) return "$title isn't streaming anywhere we know of in the US right now."
+        for (offer in offers.filter { it.included }) {
+            val netflixId = Where.netflixId(offer.url)
+            if (netflixId != null) {
+                tv.request("system.launcher/launch", JSONObject().put("id", "netflix")
+                    .put("contentId", "m=https://www.netflix.com/title/$netflixId&source_type=4"))
+                return "Opening $title on Netflix. Choose your profile if Netflix asks."
+            }
+            val appId = findTvApp(offer.service) ?: continue
+            // Most TV apps accept the film's web address and open that film
+            launch(appId, JSONObject().put("contentTarget", offer.url))
+            toast("🎬 $title on ${offer.service}")
+            return "Opening $title on ${offer.service}. If it only shows the app's home, tap 'Type title on TV' in its search."
+        }
+        return "$title isn't included in a service on your TV right now. It's on: " +
+            offers.take(4).joinToString(", ") { it.label } + "."
+    }
+
     /** Every button ends up here. */
     private suspend fun runCommand(cmd: String, arg: String): Any? = when (cmd) {
         // --- basic remote ---
@@ -96,6 +134,7 @@ class MainActivity : ComponentActivity() {
         "power_off" -> tv.request("system/turnOff")
         // --- TV apps ---
         "app" -> { launch(APPS[arg] ?: arg); null }
+        "app_by_name" -> { launch(findTvApp(arg) ?: throw IllegalStateException("$arg isn't installed on your TV. Install it from the LG Content Store.")); null }
         "apps" -> tv.request("com.webos.applicationManager/listLaunchPoints").optJSONArray("launchPoints")
         "current_app" -> tv.request("com.webos.applicationManager/getForegroundAppInfo").optString("appId")
         "movies" -> { launch(APPS.getValue("browser"), JSONObject().put("target", MOVIES_URL)); null }
@@ -105,26 +144,7 @@ class MainActivity : ComponentActivity() {
             launch(APPS.getValue("youtube"), JSONObject().put("contentTarget", "https://www.youtube.com/tv#/search?q=$q"))
             toast("🎬 Trailer: $arg"); null
         }
-        "netflix_film" -> {
-            val title = arg.substringBefore("|")
-            val year = arg.substringAfter("|", "")
-            val found = try { Where.lookup(title, year) } catch (e: Exception) { null }
-            val netflixId = found?.first
-            if (netflixId != null) {
-                // Netflix's own number for the film: the TV jumps straight to it
-                tv.request("system.launcher/launch", JSONObject().put("id", "netflix")
-                    .put("contentId", "m=https://www.netflix.com/title/$netflixId&source_type=4"))
-                "Opening $title on Netflix. Choose your profile if Netflix asks."
-            } else {
-                launch(APPS.getValue("netflix"))
-                if (found == null) "Opened Netflix. Couldn't check where $title is, so search with 'Type title on TV'."
-                else {
-                    toast("$title is not on Netflix now")
-                    "$title is not on Netflix in the US right now. It's on: " +
-                        (found.second.take(4).joinToString(", ").ifEmpty { "nowhere we know of" }) + "."
-                }
-            }
-        }
+        "watch" -> watchFilm(arg.substringBefore("|"), arg.substringAfter("|", ""))
         "type" -> tv.request("com.webos.service.ime/insertText", JSONObject().put("text", arg).put("replace", 0))
         "toast" -> { toast(arg); null }
         // --- add new functions above this line ---

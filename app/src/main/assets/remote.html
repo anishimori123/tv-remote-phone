@@ -103,8 +103,9 @@
     <div class="row">
       <button class="app" onclick="cmd('app','netflix')">Netflix</button>
       <button class="app" onclick="cmd('app','youtube')">YouTube</button>
-      <button class="app" onclick="cmd('movies')">🎬 My list</button>
+      <button class="app" onclick="openApp('Disney')">Disney+</button>
     </div>
+    <div class="row"><button class="app" style="max-width:none" onclick="cmd('movies')">🎬 My movies page on the TV</button></div>
     <h2>All apps on your TV</h2>
     <div class="small" style="margin-bottom:8px">Tap one to switch the TV to it. The app with the gold border is on the TV now.</div>
     <div id="apps"><button onclick="loadApps()" style="grid-column: span 3">Show my TV apps</button></div>
@@ -117,6 +118,7 @@
     </div>
     <div class="tools">
       <label class="small" style="display:flex;align-items:center;gap:6px"><input type="checkbox" id="unseen" onchange="draw()" style="min-width:0;flex:none"> Not seen only</label>
+      <label class="small" style="display:flex;align-items:center;gap:6px"><input type="checkbox" id="kids" onchange="draw()" style="min-width:0;flex:none"> 🧒 Kids (age 10 and under)</label>
       <button class="gold" onclick="pick()" style="max-width:none">🎲 Pick tonight's film</button>
     </div>
     <div id="src" class="small"></div>
@@ -163,6 +165,7 @@ function tab(name) {
 }
 
 // ---- TV apps ----
+async function openApp(name) { cmd('app_by_name', name); }
 const esc = t => String(t).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 async function loadApps() {
   const r = await cmd('apps');
@@ -190,6 +193,8 @@ function parseMovies(html) {
       about: td[4].textContent.trim(),
       age: td[5].textContent.replace("[parents' guide]", '').trim(),
     });
+    const a = out[out.length - 1].age.match(/age (\d+)\+/);
+    out[out.length - 1].minAge = a ? parseInt(a[1]) : null;
   });
   return out;
 }
@@ -207,7 +212,8 @@ function shown() {
   const q = document.getElementById('q').value.toLowerCase();
   const cat = document.getElementById('cat').value;
   const unseen = document.getElementById('unseen').checked;
-  return MOVIES.filter(m => (!cat || m.category === cat) && (!unseen || !m.seen) &&
+  const kids = document.getElementById('kids').checked;
+  return MOVIES.filter(m => (!cat || m.category === cat) && (!unseen || !m.seen) && (!kids || (m.minAge != null && m.minAge <= 10)) &&
     (!q || (m.title + ' ' + m.about + ' ' + m.year).toLowerCase().includes(q)));
 }
 function draw() {
@@ -218,13 +224,13 @@ function draw() {
       <div class="meta">${esc(m.category)} · ${esc(m.age)}</div>
       <div>${esc(m.about)}</div>
       <div class="acts">
-        <button class="app" onclick="film('trailer', ${i})">▶ Trailer on TV</button>
-        <button class="app" onclick="film('netflix_film', ${i})">Netflix on TV</button>
+        <button onclick="film('trailer', ${i})">🎞 Trailer</button>
+        <button class="app" onclick="film('watch', ${i})">▶ Watch on TV</button>
         <button onclick="film('type', ${i})">⌨ Type title on TV</button>
       </div>
     </div>`; }).join('') : 'No films match.';
 }
-function film(c, i) { const m = MOVIES[i]; cmd(c, c === 'trailer' ? `${m.title} ${m.year}` : c === 'netflix_film' ? `${m.title}|${m.year}` : m.title); }
+function film(c, i) { const m = MOVIES[i]; cmd(c, c === 'trailer' ? `${m.title} ${m.year}` : c === 'watch' ? `${m.title}|${m.year}` : m.title); }
 function pick() {
   const list = shown();
   if (!list.length) return show('No films to pick from. Clear the search first.', 'err');

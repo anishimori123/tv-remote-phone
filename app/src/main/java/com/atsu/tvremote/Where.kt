@@ -28,8 +28,13 @@ query GetSearchTitles(${'$'}searchTitlesFilter: TitleFilter!, ${'$'}country: Cou
     private val KINDS = mapOf("FLATRATE" to "with subscription", "FREE" to "free", "ADS" to "free with ads", "RENT" to "rent", "BUY" to "buy")
     private val http = OkHttpClient()
 
-    /** Answer: Netflix number (or null) and a list like "Disney Plus (with subscription)". */
-    fun lookup(title: String, year: String?): Pair<String?, List<String>> {
+    data class Offer(val service: String, val kind: String, val url: String) {
+        val label get() = "$service ($kind)"
+        val included get() = kind == "with subscription" || kind.startsWith("free")
+    }
+
+    /** Every place the film can be watched in the US, best first (subscription and free before rent/buy). */
+    fun lookup(title: String, year: String?): List<Offer> {
         val filter = JSONObject().put("searchQuery", title).put("objectTypes", JSONArray(listOf("MOVIE"))).put("includeTitlesWithoutUrl", true)
         year?.toIntOrNull()?.let { filter.put("releaseYear", JSONObject().put("min", it).put("max", it)) }
         val body = JSONObject()
@@ -41,20 +46,20 @@ query GetSearchTitles(${'$'}searchTitlesFilter: TitleFilter!, ${'$'}country: Cou
             Request.Builder().url(API).post(body.toString().toRequestBody("application/json".toMediaType())).build()
         ).execute().use { it.body?.string() ?: "" }
         val edges = JSONObject(text).optJSONObject("data")?.optJSONObject("popularTitles")?.optJSONArray("edges")
-            ?: return Pair(null, emptyList())
-        if (edges.length() == 0) return Pair(null, emptyList())
+        if (edges == null || edges.length() == 0) return emptyList()
         val offers = edges.getJSONObject(0).getJSONObject("node").optJSONArray("offers") ?: JSONArray()
-        var netflixId: String? = null
-        val places = mutableListOf<String>()
-        val re = Regex("netflix\\.com/(?:[a-z-]+/)?title/(\\d+)")
+        val out = mutableListOf<Offer>()
         for (i in 0 until offers.length()) {
             val o = offers.getJSONObject(i)
-            val url = o.optString("standardWebURL")
-            if (netflixId == null) re.find(url)?.let { netflixId = it.groupValues[1] }
-            val name = o.optJSONObject("package")?.optString("clearName") ?: "?"
-            val label = "$name (${KINDS[o.optString("monetizationType")] ?: "other"})"
-            if (label !in places) places.add(label)
+            val offer = Offer(
+                o.optJSONObject("package")?.optString("clearName") ?: "?",
+                KINDS[o.optString("monetizationType")] ?: "other",
+                o.optString("standardWebURL"),
+            )
+            if (out.none { it.label == offer.label }) out.add(offer)
         }
-        return Pair(netflixId, places)
+        return out.sortedBy { if (it.included) 0 else 1 }
     }
+
+    fun netflixId(url: String): String? = Regex("netflix\\.com/(?:[a-z-]+/)?title/(\\d+)").find(url)?.groupValues?.get(1)
 }

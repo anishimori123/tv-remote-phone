@@ -29,13 +29,13 @@ One action per step. Part A is only done once.
 |---|---|
 | 🎮 Remote | Arrows, OK, Back, Home, play, pause, mute, Off. Type text and tap **Send** to fill a TV search box |
 | 🖱️ Pointer | A touchpad for the TV pointer: drag to move, tap to click, two fingers up/down to scroll. Use the Speed slider if it's too slow or fast |
-| 📺 Apps | Netflix, YouTube, your movies page, and every app on your TV. The one on now has a gold border. Tap to switch |
-| 🎬 Movies | Search your list, 🎲 Pick tonight's film, Trailer on TV, **Netflix on TV** (jumps to the film, or tells you where it is if it's not on Netflix), Type title on TV |
+| 📺 Apps | Netflix, YouTube, Disney+, your movies page, and every app on your TV. The one on now has a gold border. Tap to switch |
+| 🎬 Movies | Search your list, tick **🧒 Kids** for films for age 10 and under, 🎲 Pick tonight's film, **▶ Watch on TV** (opens the film on Netflix, Disney+ or another app that has it; if none, says where to rent it), 🎞 Trailer, Type title on TV |
 
 - 🔊 The phone's **volume buttons** change the **TV** volume while TV Remote is open.
 - 📱➜📺 To play a phone video on the TV: in **YouTube** or **YouTube TV** on the phone, tap the **Cast** icon (rectangle with Wi‑Fi waves) and pick your LG TV. Then open TV Remote for volume and buttons.
 
-💲 Netflix and YouTube TV need subscriptions. Most films on YouTube cost money to rent or buy.
+💲 Netflix, Disney+ and YouTube TV need subscriptions. Most films on YouTube cost money to rent or buy.
 
 ## Part D: Update to a new version
 Do Part A steps 1 to 6 again with the newest file. Your TV address and pairing stay.
