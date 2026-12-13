@@ -13,7 +13,7 @@
   .row { display:flex; gap:8px; margin:8px 0; justify-content:center; }
   button { background:#2b2f38; color:#eee; border:1px solid #444; border-radius:12px; font-size:17px; padding:16px 0; flex:1; max-width:130px; }
   button:active { background:#555; }
-  .red { background:#6b1f24; } .app { background:#1f3b5c; } .gold { background:#5c3b1f; }
+  .red { background:#6b1f24; } .green { background:#1f5c34; } .app { background:#1f3b5c; } .gold { background:#5c3b1f; }
   .ok { border-radius:50%; aspect-ratio:1; font-weight:bold; }
   .spacer { flex:1; max-width:130px; visibility:hidden; }
   input, select { font-size:16px; padding:10px; border-radius:10px; border:1px solid #555; background:#222; color:#eee; }
@@ -58,10 +58,11 @@
 
   <section id="p-remote" class="page on">
     <div class="row">
+      <button class="green" onclick="cmd('power_on')">⏻ On</button>
       <button class="red" onclick="cmd('power_off')">⏻ Off</button>
       <button onclick="cmd('mute')">🔇 Mute</button>
-      <button onclick="cmd('button','HOME')">🏠 Home</button>
     </div>
+    <div class="row"><div class="spacer"></div><button onclick="cmd('button','HOME')">🏠 Home</button><div class="spacer"></div></div>
     <div class="row"><div class="spacer"></div><button onclick="cmd('button','UP')">▲</button><div class="spacer"></div></div>
     <div class="row">
       <button onclick="cmd('button','LEFT')">◀</button>

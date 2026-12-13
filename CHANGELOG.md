@@ -2,6 +2,12 @@
 
 Format: version (date, time UTC). Time spent. What changed. Why.
 
+## 0.6.0 (2026-12-13, 02:50). About 15 minutes
+
+- New **⏻ On** button: turns the TV on with Wake-on-LAN (a "wake up" message over Wi‑Fi). The app learns the TV's network ID the first time it connects.
+- Needs the TV setting "Turn on via Wi‑Fi" (see the guide).
+- Why: Atsu asked for a power button that turns the TV on.
+
 ## 0.5.0 (2026-12-13, 01:05). About 20 minutes
 
 - **▶ Watch on TV** replaces "Netflix on TV": it finds where the film is (JustWatch) and opens it in the first service that has it included and is on your TV: Netflix, **Disney+**, or another one. If none, it says where to rent it.

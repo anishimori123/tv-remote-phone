@@ -63,8 +63,15 @@ class MainActivity : ComponentActivity() {
     private fun sendToTv(callId: String, cmd: String, arg: String) {
         lifecycleScope.launch(Dispatchers.IO) {
             val result = try {
+                if (cmd == "power_on") {
+                    // The TV is off, so we can't connect first: just send the wake-up message
+                    tv.disconnect()
+                    tv.wakeUp()
+                    JSONObject().put("ok", true).put("data", "Wake-up sent. The TV should turn on in a few seconds.")
+                } else {
                 tv.connect()
                 JSONObject().put("ok", true).put("data", runCommand(cmd, arg))
+                }
             } catch (e: Exception) {
                 tv.disconnect()
                 JSONObject().put("ok", false).put("error", e.message ?: e.javaClass.simpleName)

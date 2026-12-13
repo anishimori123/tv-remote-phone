@@ -1,8 +1,8 @@
-# TV Remote for Android (version 0.5.0)
+# TV Remote for Android (version 0.6.0)
 
 Your phone becomes a remote for your LG TV (webOS) over home Wi‑Fi. No laptop needed. Free.
 
-- 🎮 **Remote:** power off, arrows, OK, Back, Home, play/pause, mute, and type text into TV search boxes.
+- 🎮 **Remote:** power on and off, arrows, OK, Back, Home, play/pause, mute, and type text into TV search boxes.
 - 🖱️ **Pointer:** a touchpad that moves the pointer on the TV (drag, tap to click, two fingers to scroll). Handy for choosing a Netflix profile.
 - 🔊 **Volume:** the phone's own volume buttons change the TV volume while the app is open.
 - 📺 **TV apps:** see every app on your TV, see which one is on now, and switch with one tap.

@@ -140,9 +140,53 @@ class TvClient(private val context: Context) {
         reply.optJSONObject("payload")?.optString("client-key")?.takeIf { it.isNotBlank() }?.let {
             prefs.edit().putString("client_key", it).apply()
         }
+        rememberMacAddresses()
         // A second connection is used for remote buttons (arrows, OK, Back...)
         val sock = request("com.webos.service.networkinput/getPointerInputSocket")
         input = open(sock.getString("socketPath")) { }
+    }
+
+    /**
+     * The TV's network ID (MAC address) is needed to wake it up later.
+     * We ask for it each time we connect and keep it.
+     */
+    private suspend fun rememberMacAddresses() {
+        try {
+            val info = request("com.webos.service.connectionmanager/getinfo")
+            val macs = listOf("wifiInfo", "wiredInfo").mapNotNull { info.optJSONObject(it)?.optString("macAddress") }
+                .filter { Regex("^([0-9a-fA-F]{2}[:-]){5}[0-9a-fA-F]{2}$").matches(it) }
+            if (macs.isNotEmpty()) prefs.edit().putString("macs", macs.joinToString(",")).apply()
+        } catch (_: Exception) { }
+    }
+
+    val knownMacs: List<String> get() = prefs.getString("macs", "")!!.split(",").filter { it.isNotBlank() }
+
+    /**
+     * Turn the TV on with Wake-on-LAN: a special "wake up" message to the TV's network ID.
+     * Needs "Turn on via Wi-Fi" switched on in the TV settings.
+     */
+    fun wakeUp() {
+        val macs = knownMacs
+        if (macs.isEmpty()) throw IllegalStateException(
+            "The app doesn't know your TV's ID yet. Turn the TV on with its own remote once, tap any button here, then try again.")
+        val targets = mutableListOf("255.255.255.255")
+        ip.substringBeforeLast(".", "").takeIf { it.isNotBlank() }?.let { targets.add("$it.255") }
+        if (ip.isNotBlank()) targets.add(ip)
+        java.net.DatagramSocket().use { sock ->
+            sock.broadcast = true
+            repeat(3) {
+                for (mac in macs) {
+                    val bytes = mac.split(':', '-').map { it.toInt(16).toByte() }
+                    val packet = ByteArray(6) { 0xFF.toByte() } + List(16) { bytes }.flatten()
+                    for (t in targets) {
+                        try {
+                            sock.send(java.net.DatagramPacket(packet, packet.size, java.net.InetAddress.getByName(t), 9))
+                        } catch (_: Exception) { }
+                    }
+                }
+                Thread.sleep(100)
+            }
+        }
     }
 
     /** Ask the TV something and wait for its answer. */
