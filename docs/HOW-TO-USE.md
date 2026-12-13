@@ -16,9 +16,9 @@ One action per step. Part A is only done once.
 
 ## Part B: Connect to the TV (once)
 
-1. Find your TV's address on the TV: **Settings > All Settings > General > Network > Wi‑Fi Connection > Advanced Wi‑Fi Settings > IP Address** (looks like `192.168.1.25`).
+1. Turn the TV **on**.
 2. Make sure the phone is on the **same home Wi‑Fi** as the TV.
-3. Open **TV Remote**, type the address at the top, and tap **Save**.
+3. Open **TV Remote** and tap **🔍 Find my TV automatically**. After about 3 seconds the TV address appears at the top.
 4. Tap **🔊 +**.
 5. **Look at the TV** and press **Accept** with the TV remote.
 6. ✅ Success: the TV volume goes up.
@@ -43,6 +43,7 @@ Do Part A steps 1 to 6 again with the newest file. Your TV address and pairing s
 
 | What you see | What to do |
 |---|---|
+| "No LG TV found" | TV on? Phone on home Wi‑Fi, not mobile data? Try again. Still nothing: find the address by hand (Part C of the laptop guide in the `tv-remote` repo), type it, tap **Save** |
 | "Can't reach the TV" | TV on? Phone on home Wi‑Fi (not mobile data)? The TV address can change after a router restart: check it again |
 | "The TV said no" | You pressed Decline, or waited too long. Tap a button again and press **Accept** on the TV |
 | No pop-up on the TV | Tap a button again and look at the TV within 60 seconds |

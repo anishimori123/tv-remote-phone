@@ -129,6 +129,19 @@ class MainActivity : ComponentActivity() {
         @JavascriptInterface
         fun version(): String = packageManager.getPackageInfo(packageName, 0).versionName ?: ""
 
+        /** Looks for LG TVs on the Wi-Fi and answers with their addresses. */
+        @JavascriptInterface
+        fun findTvs(callId: String) {
+            lifecycleScope.launch(Dispatchers.IO) {
+                val result = try {
+                    JSONObject().put("ok", true).put("data", org.json.JSONArray(Discover.findTvs(this@MainActivity)))
+                } catch (e: Exception) {
+                    JSONObject().put("ok", false).put("error", e.message ?: "Search failed")
+                }
+                reply(callId, result)
+            }
+        }
+
         /** Downloads your movies page. The page itself reads the films out of it. */
         @JavascriptInterface
         fun loadMovies(callId: String) {

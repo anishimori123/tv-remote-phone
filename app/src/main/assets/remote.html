@@ -44,6 +44,7 @@
     <input id="ip" placeholder="TV address, e.g. 192.168.1.25" inputmode="decimal" style="flex:1">
     <button onclick="saveIp()" style="max-width:90px">Save</button>
   </div>
+  <div class="row"><button class="app" style="max-width:none" onclick="findTv()">🔍 Find my TV automatically</button></div>
   <div id="msg" class="small"></div>
 
   <div class="tabs">
@@ -122,6 +123,14 @@ async function cmd(c, arg) {
   const r = await call('send', c, arg == null ? '' : String(arg));
   r.ok ? show('Done ✓', 'good') : show('Problem: ' + r.error, 'err');
   return r;
+}
+async function findTv() {
+  show('Looking for your LG TV on the Wi‑Fi… (about 3 seconds)');
+  const r = await call('findTvs');
+  if (!r.ok || !r.data.length) return show('No LG TV found. Is the TV on, and is the phone on the same Wi‑Fi?', 'err');
+  document.getElementById('ip').value = r.data[0];
+  saveIp();
+  if (r.data.length > 1) show(`Found ${r.data.length} TVs. Using ${r.data[0]}. Tap 🔊 + and see which TV asks.`, 'good');
 }
 function saveIp() {
   const ip = document.getElementById('ip').value.trim();
@@ -214,7 +223,7 @@ function pick() {
 // ---- start ----
 document.getElementById('ver').textContent = Android.version();
 document.getElementById('ip').value = Android.getIp();
-if (!Android.getIp()) show('Step 1: type your TV address and tap Save.');
+if (!Android.getIp()) show('Step 1: tap 🔍 Find my TV (TV must be on).');
 else if (!Android.isPaired()) show('Tap any button, then press Accept on the TV.');
 </script>
 </body>

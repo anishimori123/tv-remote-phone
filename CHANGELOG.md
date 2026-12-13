@@ -2,6 +2,11 @@
 
 Format: version (date, time UTC). Time spent. What changed. Why.
 
+## 0.2.0 (2026-12-13, 00:40). About 10 minutes
+
+- New **🔍 Find my TV automatically** button: no need to look up the TV address in the TV menus.
+- Why: Atsu couldn't find the IP address in the TV menus.
+
 ## 0.1.1 (2026-12-12, 21:30). About 5 minutes
 
 - App icon is now all gold.
