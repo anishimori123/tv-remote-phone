@@ -136,7 +136,7 @@ function show(text, cls) { msg.textContent = text; msg.className = 'small ' + (c
 async function cmd(c, arg) {
   show(Android.isPaired() ? 'Sending…' : 'Connecting… look at the TV and press Accept with the TV remote');
   const r = await call('send', c, arg == null ? '' : String(arg));
-  r.ok ? show('Done ✓', 'good') : show('Problem: ' + r.error, 'err');
+  r.ok ? show(typeof r.data === 'string' && r.data.length > 20 ? r.data : 'Done ✓', 'good') : show('Problem: ' + r.error, 'err');
   return r;
 }
 async function findTv() {
@@ -224,7 +224,7 @@ function draw() {
       </div>
     </div>`; }).join('') : 'No films match.';
 }
-function film(c, i) { const m = MOVIES[i]; cmd(c, c === 'trailer' ? `${m.title} ${m.year}` : m.title); }
+function film(c, i) { const m = MOVIES[i]; cmd(c, c === 'trailer' ? `${m.title} ${m.year}` : c === 'netflix_film' ? `${m.title}|${m.year}` : m.title); }
 function pick() {
   const list = shown();
   if (!list.length) return show('No films to pick from. Clear the search first.', 'err');

@@ -105,7 +105,26 @@ class MainActivity : ComponentActivity() {
             launch(APPS.getValue("youtube"), JSONObject().put("contentTarget", "https://www.youtube.com/tv#/search?q=$q"))
             toast("🎬 Trailer: $arg"); null
         }
-        "netflix_film" -> { launch(APPS.getValue("netflix")); toast("🎬 Tonight: $arg. Open Search, then tap 'Type title on TV'"); null }
+        "netflix_film" -> {
+            val title = arg.substringBefore("|")
+            val year = arg.substringAfter("|", "")
+            val found = try { Where.lookup(title, year) } catch (e: Exception) { null }
+            val netflixId = found?.first
+            if (netflixId != null) {
+                // Netflix's own number for the film: the TV jumps straight to it
+                tv.request("system.launcher/launch", JSONObject().put("id", "netflix")
+                    .put("contentId", "m=https://www.netflix.com/title/$netflixId&source_type=4"))
+                "Opening $title on Netflix. Choose your profile if Netflix asks."
+            } else {
+                launch(APPS.getValue("netflix"))
+                if (found == null) "Opened Netflix. Couldn't check where $title is, so search with 'Type title on TV'."
+                else {
+                    toast("$title is not on Netflix now")
+                    "$title is not on Netflix in the US right now. It's on: " +
+                        (found.second.take(4).joinToString(", ").ifEmpty { "nowhere we know of" }) + "."
+                }
+            }
+        }
         "type" -> tv.request("com.webos.service.ime/insertText", JSONObject().put("text", arg).put("replace", 0))
         "toast" -> { toast(arg); null }
         // --- add new functions above this line ---

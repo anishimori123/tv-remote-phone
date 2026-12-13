@@ -2,6 +2,12 @@
 
 Format: version (date, time UTC). Time spent. What changed. Why.
 
+## 0.4.0 (2026-12-13, 00:55). About 15 minutes
+
+- **Netflix on TV** now jumps straight to the film (looks up Netflix's number for it on JustWatch). If it isn't on Netflix in the US, the app says where it is instead.
+- Why: Atsu tested Night at the Museum: Netflix opened but didn't go to the film.
+- Not tested on the real TV yet.
+
 ## 0.3.0 (2026-12-13, 00:45). About 15 minutes
 
 - New **🖱️ Pointer** tab: a touchpad for the TV pointer. Drag to move, tap to click, two fingers to scroll, speed slider.
